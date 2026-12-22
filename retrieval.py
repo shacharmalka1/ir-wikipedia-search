@@ -11,6 +11,9 @@ from nltk.corpus import stopwords
 import pickle
 from pathlib import Path
 
+import numpy as np
+from nltk.stem.porter import PorterStemmer
+
 index_path = Path(__file__).with_name("sample_index.pkl")
 
 with open(index_path, "rb") as f:
@@ -268,3 +271,110 @@ def rank_bm25(query, body_index, doc_lengths, avgdl, titles,
         results.append((str(doc_id), titles[doc_id]))
 
     return results
+
+
+def unique_ids(lists):
+    # Join sorted lists of article ids into one sorted list without repetitions.
+    # Same result as np.unique, but faster because every list is already sorted.
+    ids = np.sort(np.concatenate(lists), kind="stable")
+    is_new = np.ones(len(ids), dtype=bool)
+    is_new[1:] = ids[1:] != ids[:-1]
+    return ids[is_new]
+
+def read_words(index, words):
+    # Read the posting lists of several words as if they were one word.
+    # The tf of an article is the sum of its tf in all the lists.
+    lists = [index.read(word) for word in words if word in index.lexicon]
+    if len(lists) < 2:
+        return lists[0] if lists else (np.array([], dtype=np.int64), np.array([]))
+    doc_ids = unique_ids([ids for ids, tf in lists])
+    total_tf = np.zeros(len(doc_ids))
+    for ids, tf in lists:
+        total_tf[np.searchsorted(doc_ids, ids)] += tf
+    return doc_ids, total_tf
+
+def articles_with(index, words):
+    # The ids of all the articles that match at least one of the words
+    lists = [np.array(index.get(word, []), dtype=np.int64) for word in words]
+    return lists[0] if len(lists) == 1 else unique_ids(lists)
+
+def rank_search_fast(
+    query, body_index, doc_lengths, avgdl, titles,
+    title_index, anchor_index, log_pagerank, log_pageviews,
+    k1=1.6, b=0.25, k3=1.2,
+    title_weight=0.5, anchor_weight=0.3,
+    pagerank_weight=0.15, pageview_weight=0.15,
+    stem_words=None, stem_fields=("body", "title", "anchor")
+):
+    # The same formula as rank_search, calculated on whole arrays instead of loops.
+    # doc_lengths, log_pagerank and log_pageviews are arrays: value = array[article id]
+    #
+    # stem_words turns on stemming: a query word matches all the words with the same stem,
+    # in the fields that appear in stem_fields.
+    num_docs = len(titles)
+    tokens = tokenize(query)
+    if stem_words is None:
+        query_counts = Counter(tokens)
+        exact_words = {word: [word] for word in query_counts}
+        same_stem = exact_words
+    else:
+        stemmer = PorterStemmer()
+        stem_of = {word: stemmer.stem(word) for word in tokens}
+        query_counts = Counter(stem_of[word] for word in tokens)
+        exact_words = {stem: [w for w in stem_of if stem_of[w] == stem] for stem in query_counts}
+        same_stem = {stem: sorted(set(stem_words.get(stem, []) + exact_words[stem]))
+                     for stem in query_counts}
+
+    def words_for(field, word):
+        return (same_stem if field in stem_fields else exact_words)[word]
+
+    # Each list below holds one array for each query word
+    body_ids, body_scores = [], []
+    for word, query_tf in query_counts.items():
+        doc_ids, tf = read_words(body_index, words_for("body", word))
+        if len(doc_ids) == 0:
+            continue
+
+        # BM25 score of the word in all the articles that contain it
+        idf = math.log10((num_docs + 1) / len(doc_ids))
+        length_norm = 1 - b + b * doc_lengths[doc_ids] / avgdl
+        doc_part = (k1 + 1) * tf / (k1 * length_norm + tf)
+        query_part = (k3 + 1) * query_tf / (k3 + query_tf)
+
+        body_ids.append(doc_ids)
+        body_scores.append(idf * doc_part * query_part)
+
+    title_ids = [articles_with(title_index, words_for("title", word)) for word in query_counts]
+    anchor_ids = [articles_with(anchor_index, words_for("anchor", word)) for word in query_counts]
+
+    # All the articles that match the query, each one once
+    all_ids = body_ids + title_ids + anchor_ids
+    if not all_ids or sum(len(ids) for ids in all_ids) == 0:
+        return []
+    candidates = unique_ids(all_ids)
+    scores = np.zeros(len(candidates))
+
+    # Add the BM25 scores and divide by the highest one
+    for doc_ids, word_scores in zip(body_ids, body_scores):
+        scores[np.searchsorted(candidates, doc_ids)] += word_scores
+    if scores.max() > 0:
+        scores /= scores.max()
+
+    # Add the part of the query words that appear in the title and in the anchor text
+    for ids_per_word, weight in [(title_ids, title_weight), (anchor_ids, anchor_weight)]:
+        for doc_ids in ids_per_word:
+            scores[np.searchsorted(candidates, doc_ids)] += weight / len(query_counts)
+
+    # Add the popularity scores
+    for log_values, weight in [(log_pagerank, pagerank_weight), (log_pageviews, pageview_weight)]:
+        values = log_values[candidates]
+        if values.max() > 0:
+            scores += weight * values / values.max()
+
+    # Find the score of article number 100, and sort only the articles that reach it.
+    # Articles with equal scores are ordered by id
+    if len(scores) > 100:
+        lowest_score = np.partition(scores, -100)[-100]
+        candidates, scores = candidates[scores >= lowest_score], scores[scores >= lowest_score]
+    best = np.argsort(-scores, kind="stable")[:100]
+    return [(str(doc_id), titles[doc_id]) for doc_id in candidates[best].tolist()]

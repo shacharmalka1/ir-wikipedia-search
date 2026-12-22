@@ -1,0 +1,121 @@
+timestamp,version,params,split,query,precision_5,precision_10,f1_30,quality,duration
+2026-12-22T19:20:33.475154+00:00,old,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": []}",development,Fossil fuels climate change,1.0,0.9,0.371,0.541,0.058603087999927084
+2026-12-22T19:20:33.475154+00:00,old,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": []}",development,Mount Everest climbing expeditions,1.0,0.9,0.527,0.69,0.036277784000048996
+2026-12-22T19:20:33.475154+00:00,old,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": []}",development,Industrial Revolution steam engines,1.0,0.8,0.373,0.543,0.0683189300000322
+2026-12-22T19:20:33.475154+00:00,old,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": []}",development,Printing press invention Gutenberg,1.0,1.0,0.575,0.73,0.06651197300016065
+2026-12-22T19:20:33.475154+00:00,old,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": []}",development,Green Revolution agriculture yield,1.0,1.0,0.532,0.695,0.08651115699990441
+2026-12-22T19:20:33.475154+00:00,old,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": []}",development,Steam locomotive transportation history,0.2,0.1,0.078,0.112,0.03301585799999884
+2026-12-22T19:20:33.475154+00:00,old,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": []}",development,Wright brothers first flight,1.0,0.9,0.541,0.702,0.054652509000106875
+2026-12-22T19:20:33.475154+00:00,old,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": []}",development,Samurai code Bushido Japan,1.0,0.9,0.405,0.577,0.07439088000000993
+2026-12-22T19:20:33.475154+00:00,old,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": []}",development,Quantum computing future technology,0.4,0.3,0.358,0.378,0.10464973500006636
+2026-12-22T19:20:33.475154+00:00,old,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": []}",development,Television invention broadcast media,0.8,0.6,0.278,0.413,0.17162357799998063
+2026-12-22T19:20:33.475154+00:00,old,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": []}",development,Ballet origins France Russia,0.6,0.5,0.266,0.369,0.11730207099981271
+2026-12-22T19:20:33.475154+00:00,old,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": []}",development,Nanotechnology materials science,0.8,0.7,0.527,0.635,0.06366601199988509
+2026-12-22T19:20:33.475154+00:00,old,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": []}",development,Renaissance art Leonardo da Vinci,0.8,0.9,0.454,0.579,0.07564867200017034
+2026-12-22T19:20:33.475154+00:00,old,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": []}",development,Coffee history Ethiopia trade,0.8,0.7,0.466,0.589,0.04169524700000693
+2026-12-22T19:20:33.475154+00:00,old,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": []}",development,Renaissance architecture Florence Italy,1.0,0.9,0.527,0.69,0.08238843000003726
+2026-12-22T19:20:33.475154+00:00,old,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": []}",development,Viking exploration North America,0.8,0.8,0.373,0.509,0.2309142780000002
+2026-12-22T19:20:33.475154+00:00,old,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": []}",development,DNA double helix discovery,0.6,0.7,0.479,0.533,0.042330887999924016
+2026-12-22T19:20:33.475154+00:00,old,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": []}",development,Solar eclipse astronomy observation,0.6,0.4,0.342,0.436,0.019234923000112758
+2026-12-22T19:20:33.475154+00:00,old,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": []}",development,Gothic literature Mary Shelley,0.8,0.4,0.361,0.498,0.06956343199999537
+2026-12-22T19:20:33.475154+00:00,old,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": []}",development,Great Fire of London 1666,1.0,0.9,0.55,0.71,0.23538332399994033
+2026-12-22T19:20:33.475154+00:00,old,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": []}",development,Silk Road trade cultural exchange,1.0,0.8,0.364,0.534,0.1737116460001289
+2026-12-22T19:20:33.475154+00:00,old,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": []}",development,Ancient Egypt pyramids pharaohs,1.0,0.8,0.375,0.545,0.03924568899992664
+2026-12-22T19:20:33.475154+00:00,old,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": []}",development,Currency history gold standard,1.0,0.9,0.431,0.602,0.08196997799996097
+2026-12-22T19:20:33.475154+00:00,old,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": []}",development,Roman aqueducts engineering innovation,0.8,0.6,0.282,0.417,0.07562327799996638
+2026-12-22T19:20:35.584382+00:00,new,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": []}",development,Fossil fuels climate change,1.0,0.9,0.4,0.571,0.058129153999971095
+2026-12-22T19:20:35.584382+00:00,new,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": []}",development,Mount Everest climbing expeditions,1.0,0.9,0.527,0.69,0.03582764500015401
+2026-12-22T19:20:35.584382+00:00,new,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": []}",development,Industrial Revolution steam engines,1.0,0.8,0.373,0.543,0.06732204900004035
+2026-12-22T19:20:35.584382+00:00,new,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": []}",development,Printing press invention Gutenberg,1.0,1.0,0.575,0.73,0.06602784000006068
+2026-12-22T19:20:35.584382+00:00,new,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": []}",development,Green Revolution agriculture yield,1.0,1.0,0.557,0.715,0.085926352000115
+2026-12-22T19:20:35.584382+00:00,new,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": []}",development,Steam locomotive transportation history,0.2,0.1,0.13,0.158,0.032981219000021156
+2026-12-22T19:20:35.584382+00:00,new,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": []}",development,Wright brothers first flight,1.0,0.9,0.541,0.702,0.053831086999934996
+2026-12-22T19:20:35.584382+00:00,new,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": []}",development,Samurai code Bushido Japan,1.0,0.9,0.405,0.577,0.07269936600005167
+2026-12-22T19:20:35.584382+00:00,new,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": []}",development,Quantum computing future technology,0.4,0.3,0.388,0.394,0.10620300899995527
+2026-12-22T19:20:35.584382+00:00,new,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": []}",development,Television invention broadcast media,0.8,0.6,0.278,0.413,0.16819087800013222
+2026-12-22T19:20:35.584382+00:00,new,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": []}",development,Ballet origins France Russia,0.6,0.5,0.24,0.343,0.11471317399991676
+2026-12-22T19:20:35.584382+00:00,new,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": []}",development,Nanotechnology materials science,0.8,0.9,0.444,0.571,0.06353147699996953
+2026-12-22T19:20:35.584382+00:00,new,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": []}",development,Renaissance art Leonardo da Vinci,1.0,0.9,0.427,0.598,0.0764661900000192
+2026-12-22T19:20:35.584382+00:00,new,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": []}",development,Coffee history Ethiopia trade,0.6,0.8,0.466,0.525,0.04106006100005288
+2026-12-22T19:20:35.584382+00:00,new,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": []}",development,Renaissance architecture Florence Italy,1.0,0.9,0.448,0.619,0.08009076600001208
+2026-12-22T19:20:35.584382+00:00,new,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": []}",development,Viking exploration North America,0.6,0.8,0.373,0.46,0.22863926299987725
+2026-12-22T19:20:35.584382+00:00,new,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": []}",development,DNA double helix discovery,0.8,0.8,0.45,0.576,0.042578914999921835
+2026-12-22T19:20:35.584382+00:00,new,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": []}",development,Solar eclipse astronomy observation,0.6,0.3,0.316,0.414,0.019043143999851964
+2026-12-22T19:20:35.584382+00:00,new,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": []}",development,Gothic literature Mary Shelley,0.8,0.4,0.306,0.443,0.06854997999994339
+2026-12-22T19:20:35.584382+00:00,new,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": []}",development,Great Fire of London 1666,1.0,0.8,0.493,0.66,0.22899113499988744
+2026-12-22T19:20:35.584382+00:00,new,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": []}",development,Silk Road trade cultural exchange,0.8,0.8,0.389,0.523,0.17321452399983173
+2026-12-22T19:20:35.584382+00:00,new,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": []}",development,Ancient Egypt pyramids pharaohs,1.0,0.9,0.4,0.571,0.03908503499997096
+2026-12-22T19:20:35.584382+00:00,new,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": []}",development,Currency history gold standard,1.0,0.8,0.431,0.602,0.08391646900008709
+2026-12-22T19:20:35.584382+00:00,new,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": []}",development,Roman aqueducts engineering innovation,1.0,0.6,0.384,0.555,0.07325075899984768
+2026-12-22T19:20:51.364919+00:00,old + stem body+title,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": [""body"", ""title""]}",development,Fossil fuels climate change,1.0,1.0,0.429,0.6,0.9817322879998756
+2026-12-22T19:20:51.364919+00:00,old + stem body+title,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": [""body"", ""title""]}",development,Mount Everest climbing expeditions,1.0,1.0,0.5,0.667,0.5368305449999298
+2026-12-22T19:20:51.364919+00:00,old + stem body+title,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": [""body"", ""title""]}",development,Industrial Revolution steam engines,1.0,0.6,0.4,0.571,1.2627033759999904
+2026-12-22T19:20:51.364919+00:00,old + stem body+title,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": [""body"", ""title""]}",development,Printing press invention Gutenberg,1.0,1.0,0.603,0.752,0.7554607939998732
+2026-12-22T19:20:51.364919+00:00,old + stem body+title,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": [""body"", ""title""]}",development,Green Revolution agriculture yield,1.0,1.0,0.608,0.756,0.45378100699986135
+2026-12-22T19:20:51.364919+00:00,old + stem body+title,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": [""body"", ""title""]}",development,Steam locomotive transportation history,0.2,0.3,0.104,0.137,0.6042573390000143
+2026-12-22T19:20:51.364919+00:00,old + stem body+title,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": [""body"", ""title""]}",development,Wright brothers first flight,1.0,0.9,0.514,0.679,0.2633337639999809
+2026-12-22T19:20:51.364919+00:00,old + stem body+title,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": [""body"", ""title""]}",development,Samurai code Bushido Japan,1.0,0.9,0.405,0.577,0.37938467100002526
+2026-12-22T19:20:51.364919+00:00,old + stem body+title,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": [""body"", ""title""]}",development,Quantum computing future technology,0.4,0.5,0.418,0.409,0.9234078750000663
+2026-12-22T19:20:51.364919+00:00,old + stem body+title,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": [""body"", ""title""]}",development,Television invention broadcast media,0.8,0.7,0.253,0.384,0.626573930999939
+2026-12-22T19:20:51.364919+00:00,old + stem body+title,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": [""body"", ""title""]}",development,Ballet origins France Russia,1.0,0.7,0.4,0.571,1.328940707999891
+2026-12-22T19:20:51.364919+00:00,old + stem body+title,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": [""body"", ""title""]}",development,Nanotechnology materials science,0.8,0.8,0.5,0.615,0.6686451489999854
+2026-12-22T19:20:51.364919+00:00,old + stem body+title,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": [""body"", ""title""]}",development,Renaissance art Leonardo da Vinci,0.8,0.8,0.4,0.533,0.5273730169999453
+2026-12-22T19:20:51.364919+00:00,old + stem body+title,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": [""body"", ""title""]}",development,Coffee history Ethiopia trade,0.8,0.7,0.466,0.589,0.2393336980001095
+2026-12-22T19:20:51.364919+00:00,old + stem body+title,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": [""body"", ""title""]}",development,Renaissance architecture Florence Italy,1.0,0.9,0.527,0.69,0.29407256899980894
+2026-12-22T19:20:51.364919+00:00,old + stem body+title,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": [""body"", ""title""]}",development,Viking exploration North America,0.8,0.8,0.48,0.6,1.04747734700004
+2026-12-22T19:20:51.364919+00:00,old + stem body+title,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": [""body"", ""title""]}",development,DNA double helix discovery,0.6,0.7,0.479,0.533,0.2761046929999793
+2026-12-22T19:20:51.364919+00:00,old + stem body+title,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": [""body"", ""title""]}",development,Solar eclipse astronomy observation,0.8,0.4,0.263,0.396,1.0354262419998577
+2026-12-22T19:20:51.364919+00:00,old + stem body+title,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": [""body"", ""title""]}",development,Gothic literature Mary Shelley,0.8,0.4,0.334,0.471,0.433314295999935
+2026-12-22T19:20:51.364919+00:00,old + stem body+title,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": [""body"", ""title""]}",development,Great Fire of London 1666,1.0,0.9,0.55,0.71,0.6017746949999037
+2026-12-22T19:20:51.364919+00:00,old + stem body+title,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": [""body"", ""title""]}",development,Silk Road trade cultural exchange,1.0,0.8,0.364,0.534,1.041783185999975
+2026-12-22T19:20:51.364919+00:00,old + stem body+title,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": [""body"", ""title""]}",development,Ancient Egypt pyramids pharaohs,0.8,0.9,0.45,0.576,0.23175542900003165
+2026-12-22T19:20:51.364919+00:00,old + stem body+title,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": [""body"", ""title""]}",development,Currency history gold standard,1.0,0.8,0.405,0.577,0.47118959999988874
+2026-12-22T19:20:51.364919+00:00,old + stem body+title,"{""b"": 0.25, ""k1"": 1.6, ""stem_fields"": [""body"", ""title""]}",development,Roman aqueducts engineering innovation,0.8,0.6,0.359,0.496,0.7931815780000306
+2026-12-22T19:20:55.371112+00:00,new + stem body+title,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title""]}",development,Fossil fuels climate change,1.0,1.0,0.457,0.627,0.19740013799992084
+2026-12-22T19:20:55.371112+00:00,new + stem body+title,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title""]}",development,Mount Everest climbing expeditions,1.0,1.0,0.527,0.69,0.07857498500015936
+2026-12-22T19:20:55.371112+00:00,new + stem body+title,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title""]}",development,Industrial Revolution steam engines,1.0,0.6,0.373,0.543,0.23784682900009102
+2026-12-22T19:20:55.371112+00:00,new + stem body+title,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title""]}",development,Printing press invention Gutenberg,1.0,1.0,0.575,0.73,0.14005650900003275
+2026-12-22T19:20:55.371112+00:00,new + stem body+title,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title""]}",development,Green Revolution agriculture yield,1.0,1.0,0.582,0.736,0.1414508409998234
+2026-12-22T19:20:55.371112+00:00,new + stem body+title,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title""]}",development,Steam locomotive transportation history,0.4,0.3,0.13,0.196,0.08889229599981263
+2026-12-22T19:20:55.371112+00:00,new + stem body+title,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title""]}",development,Wright brothers first flight,1.0,0.9,0.541,0.702,0.1171980409999378
+2026-12-22T19:20:55.371112+00:00,new + stem body+title,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title""]}",development,Samurai code Bushido Japan,1.0,0.9,0.433,0.604,0.10046600400005445
+2026-12-22T19:20:55.371112+00:00,new + stem body+title,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title""]}",development,Quantum computing future technology,0.4,0.6,0.418,0.409,0.1859022470000582
+2026-12-22T19:20:55.371112+00:00,new + stem body+title,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title""]}",development,Television invention broadcast media,0.8,0.7,0.253,0.384,0.26937913599999774
+2026-12-22T19:20:55.371112+00:00,new + stem body+title,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title""]}",development,Ballet origins France Russia,1.0,0.8,0.347,0.515,0.39356208999993214
+2026-12-22T19:20:55.371112+00:00,new + stem body+title,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title""]}",development,Nanotechnology materials science,0.8,0.8,0.444,0.571,0.13567841899998712
+2026-12-22T19:20:55.371112+00:00,new + stem body+title,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title""]}",development,Renaissance art Leonardo da Vinci,0.8,0.9,0.4,0.533,0.14657478599997376
+2026-12-22T19:20:55.371112+00:00,new + stem body+title,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title""]}",development,Coffee history Ethiopia trade,0.8,0.8,0.466,0.589,0.0709882529999959
+2026-12-22T19:20:55.371112+00:00,new + stem body+title,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title""]}",development,Renaissance architecture Florence Italy,1.0,0.9,0.5,0.667,0.11204531299995324
+2026-12-22T19:20:55.371112+00:00,new + stem body+title,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title""]}",development,Viking exploration North America,0.8,0.9,0.454,0.579,0.33273695999992015
+2026-12-22T19:20:55.371112+00:00,new + stem body+title,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title""]}",development,DNA double helix discovery,0.8,0.8,0.479,0.599,0.07365066500005923
+2026-12-22T19:20:55.371112+00:00,new + stem body+title,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title""]}",development,Solar eclipse astronomy observation,0.6,0.4,0.289,0.39,0.06940783000004558
+2026-12-22T19:20:55.371112+00:00,new + stem body+title,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title""]}",development,Gothic literature Mary Shelley,0.8,0.4,0.306,0.443,0.10605284500002199
+2026-12-22T19:20:55.371112+00:00,new + stem body+title,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title""]}",development,Great Fire of London 1666,1.0,0.8,0.493,0.66,0.31004163499983406
+2026-12-22T19:20:55.371112+00:00,new + stem body+title,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title""]}",development,Silk Road trade cultural exchange,0.8,0.8,0.338,0.475,0.32109034299992345
+2026-12-22T19:20:55.371112+00:00,new + stem body+title,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title""]}",development,Ancient Egypt pyramids pharaohs,0.8,0.9,0.4,0.533,0.0558530390001124
+2026-12-22T19:20:55.371112+00:00,new + stem body+title,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title""]}",development,Currency history gold standard,1.0,0.8,0.405,0.577,0.13035259599996607
+2026-12-22T19:20:55.371112+00:00,new + stem body+title,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title""]}",development,Roman aqueducts engineering innovation,1.0,0.6,0.41,0.582,0.18825726499994744
+2026-12-22T19:21:03.795421+00:00,new + stem all,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title"", ""anchor""]}",development,Fossil fuels climate change,1.0,1.0,0.457,0.627,0.38344963599979565
+2026-12-22T19:21:03.795421+00:00,new + stem all,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title"", ""anchor""]}",development,Mount Everest climbing expeditions,1.0,1.0,0.527,0.69,0.30470787900003415
+2026-12-22T19:21:03.795421+00:00,new + stem all,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title"", ""anchor""]}",development,Industrial Revolution steam engines,1.0,0.7,0.347,0.515,0.6853913630000079
+2026-12-22T19:21:03.795421+00:00,new + stem all,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title"", ""anchor""]}",development,Printing press invention Gutenberg,1.0,0.9,0.521,0.685,0.3006884000001264
+2026-12-22T19:21:03.795421+00:00,new + stem all,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title"", ""anchor""]}",development,Green Revolution agriculture yield,1.0,1.0,0.557,0.715,0.3026280520000455
+2026-12-22T19:21:03.795421+00:00,new + stem all,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title"", ""anchor""]}",development,Steam locomotive transportation history,0.4,0.2,0.182,0.25,0.3026166330000706
+2026-12-22T19:21:03.795421+00:00,new + stem all,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title"", ""anchor""]}",development,Wright brothers first flight,1.0,0.9,0.541,0.702,0.15110009600016383
+2026-12-22T19:21:03.795421+00:00,new + stem all,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title"", ""anchor""]}",development,Samurai code Bushido Japan,1.0,0.9,0.433,0.604,0.2317876200002047
+2026-12-22T19:21:03.795421+00:00,new + stem all,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title"", ""anchor""]}",development,Quantum computing future technology,0.4,0.6,0.388,0.394,0.4569548609999856
+2026-12-22T19:21:03.795421+00:00,new + stem all,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title"", ""anchor""]}",development,Television invention broadcast media,0.8,0.7,0.253,0.384,0.40146984499983773
+2026-12-22T19:21:03.795421+00:00,new + stem all,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title"", ""anchor""]}",development,Ballet origins France Russia,1.0,0.7,0.347,0.515,0.8317966810000144
+2026-12-22T19:21:03.795421+00:00,new + stem all,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title"", ""anchor""]}",development,Nanotechnology materials science,0.8,0.8,0.473,0.595,0.34337155399998665
+2026-12-22T19:21:03.795421+00:00,new + stem all,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title"", ""anchor""]}",development,Renaissance art Leonardo da Vinci,0.8,0.8,0.4,0.533,0.30440057999999226
+2026-12-22T19:21:03.795421+00:00,new + stem all,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title"", ""anchor""]}",development,Coffee history Ethiopia trade,0.8,0.8,0.466,0.589,0.13205883099999483
+2026-12-22T19:21:03.795421+00:00,new + stem all,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title"", ""anchor""]}",development,Renaissance architecture Florence Italy,1.0,0.9,0.5,0.667,0.15104578200021024
+2026-12-22T19:21:03.795421+00:00,new + stem all,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title"", ""anchor""]}",development,Viking exploration North America,0.8,0.9,0.454,0.579,0.5422889790002046
+2026-12-22T19:21:03.795421+00:00,new + stem all,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title"", ""anchor""]}",development,DNA double helix discovery,0.8,0.8,0.479,0.599,0.13901724599986665
+2026-12-22T19:21:03.795421+00:00,new + stem all,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title"", ""anchor""]}",development,Solar eclipse astronomy observation,0.6,0.4,0.263,0.366,0.3715174000001298
+2026-12-22T19:21:03.795421+00:00,new + stem all,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title"", ""anchor""]}",development,Gothic literature Mary Shelley,0.8,0.4,0.306,0.443,0.23666286700017736
+2026-12-22T19:21:03.795421+00:00,new + stem all,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title"", ""anchor""]}",development,Great Fire of London 1666,1.0,0.8,0.493,0.66,0.3831043810000665
+2026-12-22T19:21:03.795421+00:00,new + stem all,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title"", ""anchor""]}",development,Silk Road trade cultural exchange,0.8,0.8,0.311,0.448,0.5611374339998747
+2026-12-22T19:21:03.795421+00:00,new + stem all,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title"", ""anchor""]}",development,Ancient Egypt pyramids pharaohs,0.8,0.9,0.45,0.576,0.21220592500003477
+2026-12-22T19:21:03.795421+00:00,new + stem all,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title"", ""anchor""]}",development,Currency history gold standard,1.0,0.8,0.405,0.577,0.20530917299993234
+2026-12-22T19:21:03.795421+00:00,new + stem all,"{""b"": 0.1, ""k1"": 2.5, ""stem_fields"": [""body"", ""title"", ""anchor""]}",development,Roman aqueducts engineering innovation,1.0,0.5,0.41,0.582,0.4866774450001685
