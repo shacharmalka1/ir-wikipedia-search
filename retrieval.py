@@ -142,25 +142,91 @@ def retrieve_pageview(wiki_ids, pageview_scores):
 
     return results
 
-def rank_search(query, tfidf_index, idf, doc_norms, titles):
+def rank_search(
+    query, body_index, doc_lengths, avgdl, titles,
+    title_index, anchor_index, pagerank_scores, pageview_scores,
+    k1=1.6, b=0.25,
+    title_weight=0.5, anchor_weight=0.3,
+    pagerank_weight=0.15, pageview_weight=0.15
+):
+    from heapq import nlargest
 
-    return rank_body(
-        query,
-        tfidf_index,
-        idf,
-        doc_norms,
-        titles
+    tokens = set(tokenize(query))
+
+    if not tokens:
+        return []
+
+    # Normalize BM25 scores.
+    scores = rank_bm25(
+        query, body_index, doc_lengths, avgdl, titles,
+        k1=k1, b=b, return_scores=True
     )
 
+    max_body = max(scores.values(), default=0) or 1
+
+    scores = {
+        doc_id: score / max_body
+        for doc_id, score in scores.items()
+    }
+
+    # Add title and anchor scores.
+    for index, weight in [
+        (title_index, title_weight),
+        (anchor_index, anchor_weight)
+    ]:
+        if weight == 0:
+            continue
+
+        matches = Counter()
+
+        for word in tokens:
+            matches.update(index.get(word, []))
+
+        for doc_id, count in matches.items():
+            scores[doc_id] = (
+                scores.get(doc_id, 0)
+                + weight * count / len(tokens)
+            )
+
+    # Add normalized log popularity scores.
+    for source, weight in [
+        (pagerank_scores, pagerank_weight),
+        (pageview_scores, pageview_weight)
+    ]:
+        if weight == 0 or not scores:
+            continue
+
+        log_scores = {
+            doc_id: math.log1p(source.get(doc_id, 0))
+            for doc_id in scores
+        }
+
+        max_log = max(log_scores.values()) or 1
+
+        for doc_id, score in log_scores.items():
+            scores[doc_id] += weight * score / max_log
+
+    # Return the best 100 documents.
+    top_docs = nlargest(
+        100,
+        scores,
+        key=lambda doc_id: (scores[doc_id], -doc_id)
+    )
+
+    return [
+        (str(doc_id), titles[doc_id])
+        for doc_id in top_docs
+    ]
+
 def rank_bm25(query, body_index, doc_lengths, avgdl, titles,
-              k1=1.2, b=0.75, k3=1.2):
+              k1=1.2, b=0.75, k3=1.2, return_scores=False):
 
     query_counts = Counter(tokenize(query))
     scores = {}
     N = len(doc_lengths)
 
     if avgdl == 0:
-        return []
+        return {} if return_scores else []
 
     for word, query_tf in query_counts.items():
 
@@ -187,6 +253,9 @@ def rank_bm25(query, body_index, doc_lengths, avgdl, titles,
             score = tf_factor * idf_value * query_factor
 
             scores[doc_id] = scores.get(doc_id, 0) + score
+
+    if return_scores:
+        return scores
 
     ranked_docs = sorted(
         scores.items(),
