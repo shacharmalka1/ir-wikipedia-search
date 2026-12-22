@@ -1,0 +1,45 @@
+{
+    "seed": 42,
+    "holdout": [
+        "Robotics automation industry",
+        "Photography invention Daguerre",
+        "Impressionism Monet Renoir",
+        "Stonehenge prehistoric monument",
+        "Shakespeare plays Elizabethan theatre",
+        "Fossil record paleontology evidence"
+    ],
+    "folds": [
+        [
+            "Fossil fuels climate change",
+            "Mount Everest climbing expeditions",
+            "Industrial Revolution steam engines",
+            "Printing press invention Gutenberg",
+            "Green Revolution agriculture yield",
+            "Steam locomotive transportation history"
+        ],
+        [
+            "Wright brothers first flight",
+            "Samurai code Bushido Japan",
+            "Quantum computing future technology",
+            "Television invention broadcast media",
+            "Ballet origins France Russia",
+            "Nanotechnology materials science"
+        ],
+        [
+            "Renaissance art Leonardo da Vinci",
+            "Coffee history Ethiopia trade",
+            "Renaissance architecture Florence Italy",
+            "Viking exploration North America",
+            "DNA double helix discovery",
+            "Solar eclipse astronomy observation"
+        ],
+        [
+            "Gothic literature Mary Shelley",
+            "Great Fire of London 1666",
+            "Silk Road trade cultural exchange",
+            "Ancient Egypt pyramids pharaohs",
+            "Currency history gold standard",
+            "Roman aqueducts engineering innovation"
+        ]
+    ]
+}
