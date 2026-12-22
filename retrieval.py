@@ -273,19 +273,30 @@ def rank_bm25(query, body_index, doc_lengths, avgdl, titles,
     return results
 
 
+def unique_ids(lists):
+    # Join sorted lists of article ids into one sorted list without repetitions.
+    # Same result as np.unique, but faster because every list is already sorted.
+    ids = np.sort(np.concatenate(lists), kind="stable")
+    is_new = np.ones(len(ids), dtype=bool)
+    is_new[1:] = ids[1:] != ids[:-1]
+    return ids[is_new]
+
 def read_words(index, words):
     # Read the posting lists of several words as if they were one word.
     # The tf of an article is the sum of its tf in all the lists.
     lists = [index.read(word) for word in words if word in index.lexicon]
     if len(lists) < 2:
         return lists[0] if lists else (np.array([], dtype=np.int64), np.array([]))
-    doc_ids, place = np.unique(np.concatenate([ids for ids, tf in lists]), return_inverse=True)
-    return doc_ids, np.bincount(place, weights=np.concatenate([tf for ids, tf in lists]))
+    doc_ids = unique_ids([ids for ids, tf in lists])
+    total_tf = np.zeros(len(doc_ids))
+    for ids, tf in lists:
+        total_tf[np.searchsorted(doc_ids, ids)] += tf
+    return doc_ids, total_tf
 
 def articles_with(index, words):
     # The ids of all the articles that match at least one of the words
     lists = [np.array(index.get(word, []), dtype=np.int64) for word in words]
-    return lists[0] if len(lists) == 1 else np.unique(np.concatenate(lists))
+    return lists[0] if len(lists) == 1 else unique_ids(lists)
 
 def rank_search_fast(
     query, body_index, doc_lengths, avgdl, titles,
@@ -340,7 +351,7 @@ def rank_search_fast(
     all_ids = body_ids + title_ids + anchor_ids
     if not all_ids or sum(len(ids) for ids in all_ids) == 0:
         return []
-    candidates = np.unique(np.concatenate(all_ids))
+    candidates = unique_ids(all_ids)
     scores = np.zeros(len(candidates))
 
     # Add the BM25 scores and divide by the highest one
@@ -360,6 +371,10 @@ def rank_search_fast(
         if values.max() > 0:
             scores += weight * values / values.max()
 
-    # Take the best 100. Articles with equal scores are ordered by id
+    # Find the score of article number 100, and sort only the articles that reach it.
+    # Articles with equal scores are ordered by id
+    if len(scores) > 100:
+        lowest_score = np.partition(scores, -100)[-100]
+        candidates, scores = candidates[scores >= lowest_score], scores[scores >= lowest_score]
     best = np.argsort(-scores, kind="stable")[:100]
     return [(str(doc_id), titles[doc_id]) for doc_id in candidates[best].tolist()]
