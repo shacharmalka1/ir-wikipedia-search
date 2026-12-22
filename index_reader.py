@@ -22,17 +22,18 @@ class BodyIndex:
             self.lexicon = pickle.load(f)  # word -> (df, position in the .bin file)
 
     def read(self, word):
+        # Return two arrays: the article ids, and the value (tf or links) in each one
         df, position = self.lexicon[word]
         with open(self.bin_path, "rb") as f:
             f.seek(position)
             postings = np.fromfile(f, dtype=POSTING, count=df)
-        return postings["doc_id"].tolist(), postings["tf"].astype(float)
+        return postings["doc_id"].astype(np.int64), postings["tf"].astype(float)
 
     def get(self, word, default=None):
         if word not in self.lexicon:
             return default
         doc_ids, tf = self.read(word)
-        return list(zip(doc_ids, tf.tolist()))
+        return list(zip(doc_ids.tolist(), tf.tolist()))
 
 
 class TfidfIndex(BodyIndex):
@@ -48,7 +49,7 @@ class TfidfIndex(BodyIndex):
             return default
         doc_ids, tf = self.read(word)
         weights = (1 + np.log10(tf)) * self.idf[word]
-        return list(zip(doc_ids, weights.tolist()))
+        return list(zip(doc_ids.tolist(), weights.tolist()))
 
 
 class AnchorIndex(BodyIndex):
@@ -60,4 +61,4 @@ class AnchorIndex(BodyIndex):
         if word not in self.lexicon:
             return default
         doc_ids, link_counts = self.read(word)
-        return doc_ids
+        return doc_ids.tolist()
