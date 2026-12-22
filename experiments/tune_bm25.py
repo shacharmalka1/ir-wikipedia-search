@@ -1,4 +1,5 @@
-﻿import json
+import argparse
+import json
 from itertools import product
 from pathlib import Path
 
@@ -8,6 +9,9 @@ from experiments.run_eval import evaluate, summarize, save_results
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--extended", action="store_true")
+    extended = parser.parse_args().extended
     root = Path.home() / "ir-experiment-data" / "v1_full"
     data = load_experimental_index(root)
 
@@ -25,10 +29,18 @@ def main():
     assert len(development) == 24
     assert not set(development).intersection(splits["holdout"])
 
-    grid = list(product(
-        [0.8, 1.2, 1.6],
-        [0.25, 0.75, 1.0]
-    ))
+    if extended:
+        grid = list(product(
+            [1.6, 2.0, 2.5],
+            [0.0, 0.1, 0.15, 0.25]
+        ))
+        version = "bm25_extended_tuning"
+    else:
+        grid = list(product(
+            [0.8, 1.2, 1.6],
+            [0.25, 0.75, 1.0]
+        ))
+        version = "bm25_tuning"
 
     all_results = {}
 
@@ -55,7 +67,7 @@ def main():
 
         save_results(
             results,
-            "bm25_tuning",
+            version,
             {"k1": k1, "b": b, "k3": 1.2},
             split="development"
         )
