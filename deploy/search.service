@@ -1,0 +1,17 @@
+# Starts the search engine when the server turns on, and restarts it if it stops.
+# Installed in /etc/systemd/system/
+
+[Unit]
+Description=Wikipedia search engine
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ofekbib
+WorkingDirectory=/home/ofekbib/app
+ExecStart=/home/ofekbib/venv/bin/python run_server.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
