@@ -5,20 +5,26 @@
 # The results are added to time_results.csv, for the running time graph in the report.
 
 import csv
+import gzip
 import json
 import sys
 import time
 from urllib.parse import urlencode
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 ROUTES = ["search", "search_title", "search_anchor", "search_body"]
 
 
 def measure(server, route, query):
     url = f"{server}/{route}?{urlencode({'query': query})}"
+    # Ask for a compressed answer, like browsers and the requests library do
+    request = Request(url, headers={"Accept-Encoding": "gzip"})
     start = time.time()
-    with urlopen(url, timeout=60) as response:
-        results = json.loads(response.read())
+    with urlopen(request, timeout=60) as response:
+        data = response.read()
+        if response.headers.get("Content-Encoding") == "gzip":
+            data = gzip.decompress(data)
+    results = json.loads(data)
     return time.time() - start, len(results)
 
 
