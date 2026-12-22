@@ -36,10 +36,16 @@ def search():
     if len(query) == 0:
       return jsonify(res)
     # BEGIN SOLUTION
-    res = retrieval.rank_title(
-    query,
-    data["title_index"],
-    data["titles"]
+    res = retrieval.rank_search_fast(
+        query,
+        data["body_index"],
+        data["doc_lengths"],
+        data["avgdl"],
+        data["titles"],
+        data["title_index"],
+        data["anchor_index"],
+        data["log_pagerank"],
+        data["log_pageviews"]
     )
 
     # END SOLUTION

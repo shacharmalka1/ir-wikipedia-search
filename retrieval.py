@@ -11,6 +11,8 @@ from nltk.corpus import stopwords
 import pickle
 from pathlib import Path
 
+import numpy as np
+
 index_path = Path(__file__).with_name("sample_index.pkl")
 
 with open(index_path, "rb") as f:
@@ -268,3 +270,63 @@ def rank_bm25(query, body_index, doc_lengths, avgdl, titles,
         results.append((str(doc_id), titles[doc_id]))
 
     return results
+
+
+def rank_search_fast(
+    query, body_index, doc_lengths, avgdl, titles,
+    title_index, anchor_index, log_pagerank, log_pageviews,
+    k1=1.6, b=0.25, k3=1.2,
+    title_weight=0.5, anchor_weight=0.3,
+    pagerank_weight=0.15, pageview_weight=0.15
+):
+    # The same formula as rank_search, calculated on whole arrays instead of loops.
+    # doc_lengths, log_pagerank and log_pageviews are arrays: value = array[article id]
+    query_counts = Counter(tokenize(query))
+    num_docs = len(titles)
+
+    # Each list below holds one array for each query word
+    body_ids, body_scores = [], []
+    for word, query_tf in query_counts.items():
+        if word not in body_index.lexicon:
+            continue
+
+        # BM25 score of the word in all the articles that contain it
+        doc_ids, tf = body_index.read(word)
+        idf = math.log10((num_docs + 1) / len(doc_ids))
+        length_norm = 1 - b + b * doc_lengths[doc_ids] / avgdl
+        doc_part = (k1 + 1) * tf / (k1 * length_norm + tf)
+        query_part = (k3 + 1) * query_tf / (k3 + query_tf)
+
+        body_ids.append(doc_ids)
+        body_scores.append(idf * doc_part * query_part)
+
+    title_ids = [np.array(title_index.get(word, []), dtype=np.int64) for word in query_counts]
+    anchor_ids = [np.array(anchor_index.get(word, []), dtype=np.int64) for word in query_counts]
+
+    # All the articles that match the query, each one once
+    all_ids = body_ids + title_ids + anchor_ids
+    if not all_ids or sum(len(ids) for ids in all_ids) == 0:
+        return []
+    candidates = np.unique(np.concatenate(all_ids))
+    scores = np.zeros(len(candidates))
+
+    # Add the BM25 scores and divide by the highest one
+    for doc_ids, word_scores in zip(body_ids, body_scores):
+        scores[np.searchsorted(candidates, doc_ids)] += word_scores
+    if scores.max() > 0:
+        scores /= scores.max()
+
+    # Add the part of the query words that appear in the title and in the anchor text
+    for ids_per_word, weight in [(title_ids, title_weight), (anchor_ids, anchor_weight)]:
+        for doc_ids in ids_per_word:
+            scores[np.searchsorted(candidates, doc_ids)] += weight / len(query_counts)
+
+    # Add the popularity scores
+    for log_values, weight in [(log_pagerank, pagerank_weight), (log_pageviews, pageview_weight)]:
+        values = log_values[candidates]
+        if values.max() > 0:
+            scores += weight * values / values.max()
+
+    # Take the best 100. Articles with equal scores are ordered by id
+    best = np.argsort(-scores, kind="stable")[:100]
+    return [(str(doc_id), titles[doc_id]) for doc_id in candidates[best].tolist()]
