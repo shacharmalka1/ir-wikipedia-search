@@ -43,7 +43,7 @@ def tokenize(text):
 
     return tokens
 
-def rank_title(query, index, titles):#חיפוש בינארי לפי כותרות 
+def rank_title(query, index, titles):
     query_tokens = set(tokenize(query))
     scores = {}
 
@@ -68,7 +68,7 @@ def rank_title(query, index, titles):#חיפוש בינארי לפי כותרו�
 def rank_anchor(query, anchor_index, titles):
     return rank_title(query, anchor_index, titles)
 
-def build_query_vector(query, idf):#חיפוש באמצעות TF, IDF
+def build_query_vector(query, idf):
     tokens = tokenize(query)
     word_counts = Counter(tokens)
 
