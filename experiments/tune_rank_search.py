@@ -26,11 +26,25 @@ JOINT_GRID = {
     "pageview_weight": [0.0, 0.15, 0.3, 0.5]
 }
 
+# Closer values around the best models of the joint experiment.
+FINE_GRID = {
+    "bm25": [(1.2, 0.1), (1.2, 0.15), (1.6, 0.1), (1.6, 0.15), (1.6, 0.2)],
+    "anchor_mode": ["binary", "log"],
+    "title_weight": [0.05, 0.1, 0.15, 0.25],
+    "anchor_weight": [0.05, 0.1, 0.15, 0.3],
+    "pagerank_weight": [0.0, 0.05],
+    "pageview_weight": [0.2, 0.3, 0.4, 0.6]
+}
+
 # The model that is currently used in search.
 CURRENT_MODEL = ((1.6, 0.25), "binary", 0.5, 0.3, 0.15, 0.15)
 
+# The best model of the joint experiment.
+BEST_JOINT_MODEL = ((1.6, 0.1), "log", 0.25, 0.15, 0.0, 0.3)
 
-def query_components(query, data, indexes, anchor_log, pagerank, pageviews):
+
+def query_components(query, bm25_params, data, indexes, anchor_log,
+                     pagerank, pageviews):
     # Calculate every part of the rank_search formula once for a query.
     # Each part is an array with one value for each candidate article.
     tokens = set(tokenize(query))
@@ -41,7 +55,7 @@ def query_components(query, data, indexes, anchor_log, pagerank, pageviews):
             data["avgdl"], data["titles"],
             k1=k1, b=b, return_scores=True
         )
-        for k1, b in JOINT_GRID["bm25"]
+        for k1, b in bm25_params
     }
 
     title_counts = Counter()
@@ -55,7 +69,7 @@ def query_components(query, data, indexes, anchor_log, pagerank, pageviews):
         anchor_logs.update(anchor_log.get(word, {}))
 
     candidates = sorted(
-        set(bm25[JOINT_GRID["bm25"][0]])
+        set(bm25[bm25_params[0]])
         | set(title_counts) | set(anchor_counts)
     )
 
@@ -120,10 +134,16 @@ def top_documents(parts, model, limit=30):
 
 
 def joint_experiment(data, indexes, anchor_log, pagerank, pageviews,
-                     queries, folds):
-    models = list(product(*JOINT_GRID.values()))
+                     queries, folds, grid, output_name):
+    models = list(product(*grid.values()))
+
+    # Always include these models, to compare the new ones to them.
+    for model in [CURRENT_MODEL, BEST_JOINT_MODEL]:
+        if model not in models:
+            models.append(model)
+
+    bm25_params = sorted({model[0] for model in models})
     development = [query for fold in folds for query in fold]
-    assert CURRENT_MODEL in models
 
     print("\nModels to test:", len(models), flush=True)
 
@@ -133,7 +153,8 @@ def joint_experiment(data, indexes, anchor_log, pagerank, pageviews,
 
     for q, query in enumerate(development):
         parts = query_components(
-            query, data, indexes, anchor_log, pagerank, pageviews
+            query, bm25_params, data, indexes, anchor_log,
+            pagerank, pageviews
         )
         true_ids = queries[query]
 
@@ -183,6 +204,8 @@ def joint_experiment(data, indexes, anchor_log, pagerank, pageviews,
 
     print(f"Cross-validation quality: {np.mean(validation):.4f}")
     print(f"Current model quality:    {means[current, 3]:.4f}")
+    print(f"Best joint model quality: "
+          f"{means[models.index(BEST_JOINT_MODEL), 3]:.4f}")
 
     # Show the best models on all the development queries.
     order = np.argsort(-means[:, 3], kind="stable")
@@ -203,12 +226,12 @@ def joint_experiment(data, indexes, anchor_log, pagerank, pageviews,
           f"{max(means[m, 3] for m in order if models[m][1] == 'log'):.4f}")
 
     # Save one line for each model.
-    output_path = Path(__file__).with_name("results_joint_tuning.csv")
+    output_path = Path(__file__).with_name(output_name)
 
     with open(output_path, "w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
         writer.writerow(
-            ["k1", "b", *list(JOINT_GRID)[1:], *metrics]
+            ["k1", "b", *list(grid)[1:], *metrics]
             + [f"quality_fold_{i + 1}" for i in range(len(folds))]
         )
         for m in order:
@@ -226,6 +249,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--anchor-experiment", action="store_true")
     parser.add_argument("--joint", action="store_true")
+    parser.add_argument("--joint-fine", action="store_true")
     args = parser.parse_args()
 
     base = Path.home() / "ir-experiment-data"
@@ -242,7 +266,9 @@ def main():
 
         columns = ["term", "doc_id"]
 
-        if (args.anchor_experiment or args.joint) and field == "anchor":
+        if field == "anchor" and (
+            args.anchor_experiment or args.joint or args.joint_fine
+        ):
             columns.append("tf")
 
         for batch in read_batches(
@@ -288,10 +314,15 @@ def main():
     assert len(development) == 24
     assert not set(development).intersection(splits["holdout"])
 
-    if args.joint:
+    if args.joint or args.joint_fine:
+        grid, output_name = JOINT_GRID, "results_joint_tuning.csv"
+
+        if args.joint_fine:
+            grid, output_name = FINE_GRID, "results_joint_fine.csv"
+
         joint_experiment(
             data, indexes, anchor_log, pagerank, pageviews,
-            queries, splits["folds"]
+            queries, splits["folds"], grid, output_name
         )
         return
 
