@@ -60,13 +60,23 @@ def measure(name, function, lengths, pagerank_data, pageview_data, **weights):
 
 no_popularity = {"pagerank_weight": 0, "pageview_weight": 0}
 
+# The best model of experiments/results_joint_fine.csv, with the logarithmic anchor score.
+# BodyIndex reads the anchor file as word -> [(article id, number of links), ...]
+new_model = {"k1": 1.2, "b": 0.15, "title_weight": 0.25, "anchor_weight": 0.15,
+             "pagerank_weight": 0, "pageview_weight": 0.4}
+anchor_counts = BodyIndex(data_dir, "anchor")
+
 # The first run only brings the posting lists from the disk to the memory
 measure("(warm-up)", rank_search_fast, doc_len, log_pagerank, log_pageviews)
 measure("full", rank_search, lengths_dict, pagerank, pageviews)
 measure("full fast", rank_search_fast, doc_len, log_pagerank, log_pageviews)
 measure("no popularity", rank_search, lengths_dict, pagerank, pageviews, **no_popularity)
 measure("no popularity fast", rank_search_fast, doc_len, log_pagerank, log_pageviews, **no_popularity)
+measure("new model", rank_search, lengths_dict, pagerank, pageviews,
+        anchor_counts=anchor_counts, **new_model)
+measure("new model fast", rank_search_fast, doc_len, log_pagerank, log_pageviews,
+        anchor_log=True, **new_model)
 
-for name in ["full", "no popularity"]:
+for name in ["full", "no popularity", "new model"]:
     same = sum(results[name, query] == results[name + " fast", query] for query in development)
     print(f"{name}: identical results in {same} of {len(development)} queries")

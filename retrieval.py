@@ -150,8 +150,11 @@ def rank_search(
     title_index, anchor_index, pagerank_scores, pageview_scores,
     k1=1.6, b=0.25,
     title_weight=0.5, anchor_weight=0.3,
-    pagerank_weight=0.15, pageview_weight=0.15
+    pagerank_weight=0.15, pageview_weight=0.15,
+    anchor_counts=None
 ):
+    # anchor_counts turns on the logarithmic anchor score.
+    # It is an index: word -> [(doc_id, number of links), ...]
     from heapq import nlargest
 
     tokens = set(tokenize(query))
@@ -180,6 +183,10 @@ def rank_search(
         if weight == 0:
             continue
 
+        # The logarithmic anchor score is added separately below.
+        if index is anchor_index and anchor_counts is not None:
+            continue
+
         matches = Counter()
 
         for word in tokens:
@@ -189,6 +196,25 @@ def rank_search(
             scores[doc_id] = (
                 scores.get(doc_id, 0)
                 + weight * count / len(tokens)
+            )
+
+    # Add the logarithmic anchor score: the sum of log2(1 + links)
+    # over the query words, divided by the highest sum.
+    if anchor_counts is not None and anchor_weight > 0:
+        log_scores = {}
+
+        for word in tokens:
+            for doc_id, links in anchor_counts.get(word, []):
+                log_scores[doc_id] = (
+                    log_scores.get(doc_id, 0) + math.log2(1 + links)
+                )
+
+        max_anchor = max(log_scores.values(), default=0) or 1
+
+        for doc_id, score in log_scores.items():
+            scores[doc_id] = (
+                scores.get(doc_id, 0)
+                + anchor_weight * score / max_anchor
             )
 
     # Add normalized log popularity scores.
@@ -304,13 +330,16 @@ def rank_search_fast(
     k1=1.6, b=0.25, k3=1.2,
     title_weight=0.5, anchor_weight=0.3,
     pagerank_weight=0.15, pageview_weight=0.15,
-    stem_words=None, stem_fields=("body", "title", "anchor")
+    stem_words=None, stem_fields=("body", "title", "anchor"),
+    anchor_log=False
 ):
     # The same formula as rank_search, calculated on whole arrays instead of loops.
     # doc_lengths, log_pagerank and log_pageviews are arrays: value = array[article id]
     #
     # stem_words turns on stemming: a query word matches all the words with the same stem,
     # in the fields that appear in stem_fields.
+    #
+    # anchor_log=True uses the logarithmic anchor score instead of the binary one.
     num_docs = len(titles)
     tokens = tokenize(query)
     if stem_words is None:
@@ -345,7 +374,12 @@ def rank_search_fast(
         body_scores.append(idf * doc_part * query_part)
 
     title_ids = [articles_with(title_index, words_for("title", word)) for word in query_counts]
-    anchor_ids = [articles_with(anchor_index, words_for("anchor", word)) for word in query_counts]
+    if anchor_log:
+        # For each query word: the linked articles, and the number of links to each one
+        anchor_lists = [read_words(anchor_index, words_for("anchor", word)) for word in query_counts]
+        anchor_ids = [doc_ids for doc_ids, links in anchor_lists]
+    else:
+        anchor_ids = [articles_with(anchor_index, words_for("anchor", word)) for word in query_counts]
 
     # All the articles that match the query, each one once
     all_ids = body_ids + title_ids + anchor_ids
@@ -361,9 +395,20 @@ def rank_search_fast(
         scores /= scores.max()
 
     # Add the part of the query words that appear in the title and in the anchor text
-    for ids_per_word, weight in [(title_ids, title_weight), (anchor_ids, anchor_weight)]:
+    binary_parts = [(title_ids, title_weight)]
+    if not anchor_log:
+        binary_parts.append((anchor_ids, anchor_weight))
+    for ids_per_word, weight in binary_parts:
         for doc_ids in ids_per_word:
             scores[np.searchsorted(candidates, doc_ids)] += weight / len(query_counts)
+
+    # Or add the logarithmic anchor score: the sum of log2(1 + links), divided by the highest sum
+    if anchor_log:
+        anchor_scores = np.zeros(len(candidates))
+        for doc_ids, links in anchor_lists:
+            anchor_scores[np.searchsorted(candidates, doc_ids)] += np.log2(1 + links)
+        if anchor_scores.max() > 0:
+            scores += anchor_weight * anchor_scores / anchor_scores.max()
 
     # Add the popularity scores
     for log_values, weight in [(log_pagerank, pagerank_weight), (log_pageviews, pageview_weight)]:
